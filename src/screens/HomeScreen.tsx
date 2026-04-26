@@ -223,7 +223,7 @@ const styles = StyleSheet.create({
     gap: 10,
     paddingVertical: 4,
   },
-  setGoalText: { flex: 1, color: Colors.accentLight, fontSize: 15, fontWeight: '500' },
+  setGoalText: { flex: 1, color: Colors.accent, fontSize: 15, fontWeight: '500' },
   section: { marginTop: 24, paddingHorizontal: 16 },
   sectionTitle: {
     fontSize: 18,

@@ -21,8 +21,7 @@ export const Colors = {
   textMuted:     '#707070',
 
   // Misc UI
-  tabInactive: '#4B5563',
-  navIcon:     '#94A3B8',
+  navIcon: '#94A3B8',
 
   // Chart rgba helpers
   accentRgba:        (opacity: number) => `rgba(31, 213, 90, ${opacity})`,
