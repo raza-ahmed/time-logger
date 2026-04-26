@@ -14,6 +14,7 @@ import { format } from 'date-fns';
 
 import { getGoal, saveGoal } from '../utils/storage';
 import { WeeklyGoal } from '../types';
+import { Colors } from '../theme/colors';
 
 const PRESETS = [20, 35, 50, 80];
 
@@ -60,7 +61,7 @@ export default function GoalScreen() {
         {goal && (
           <View style={styles.currentCard}>
             <View style={styles.currentIcon}>
-              <Ionicons name="flag" size={20} color="#1FD55A" />
+              <Ionicons name="flag" size={20} color={Colors.accent} />
             </View>
             <View>
               <Text style={styles.currentLabel}>Current Goal</Text>
@@ -124,7 +125,7 @@ export default function GoalScreen() {
 
         {/* Info */}
         <View style={styles.infoCard}>
-          <Ionicons name="information-circle-outline" size={18} color="#707070" />
+          <Ionicons name="information-circle-outline" size={18} color={Colors.textMuted} />
           <Text style={styles.infoText}>
             Progress tracks Monday through Sunday and resets automatically each week.
           </Text>
@@ -135,7 +136,7 @@ export default function GoalScreen() {
           onPress={handleSave}
           disabled={!isChanged}
         >
-          <Ionicons name={goal ? 'refresh' : 'checkmark-circle'} size={20} color="#FFFFFF" />
+          <Ionicons name={goal ? 'refresh' : 'checkmark-circle'} size={20} color={Colors.textPrimary} />
           <Text style={styles.saveBtnText}>{goal ? 'Update Goal' : 'Set Goal'}</Text>
         </TouchableOpacity>
 
@@ -146,69 +147,69 @@ export default function GoalScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#141414' },
+  container: { flex: 1, backgroundColor: Colors.bgPrimary },
   header: { paddingHorizontal: 20, paddingTop: 16, paddingBottom: 4 },
-  title: { fontSize: 28, fontWeight: '700', color: '#FFFFFF' },
-  subtitle: { fontSize: 14, color: '#ADADAD', marginTop: 4 },
+  title: { fontSize: 28, fontWeight: '700', color: Colors.textPrimary },
+  subtitle: { fontSize: 14, color: Colors.textTertiary, marginTop: 4 },
   currentCard: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 14,
-    backgroundColor: '#222222',
+    backgroundColor: Colors.bgSecondary,
     borderRadius: 16,
     marginHorizontal: 16,
     marginTop: 16,
     padding: 16,
     borderWidth: 1,
-    borderColor: '#0D3D22',
+    borderColor: Colors.accentDim,
   },
   currentIcon: {
     width: 44,
     height: 44,
     borderRadius: 22,
-    backgroundColor: '#0D3D22',
+    backgroundColor: Colors.accentDim,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  currentLabel: { fontSize: 11, color: '#ADADAD', fontWeight: '600', letterSpacing: 0.5 },
-  currentValue: { fontSize: 18, fontWeight: '700', color: '#FFFFFF', marginTop: 2 },
-  currentDate: { fontSize: 12, color: '#707070', marginTop: 2 },
+  currentLabel: { fontSize: 11, color: Colors.textTertiary, fontWeight: '600', letterSpacing: 0.5 },
+  currentValue: { fontSize: 18, fontWeight: '700', color: Colors.textPrimary, marginTop: 2 },
+  currentDate: { fontSize: 12, color: Colors.textMuted, marginTop: 2 },
   pickerCard: {
-    backgroundColor: '#222222',
+    backgroundColor: Colors.bgSecondary,
     borderRadius: 20,
     marginHorizontal: 16,
     marginTop: 12,
     padding: 24,
     borderWidth: 1,
-    borderColor: '#313131',
+    borderColor: Colors.bgTertiary,
     alignItems: 'center',
   },
-  pickerLabel: { fontSize: 13, color: '#ADADAD', fontWeight: '600', marginBottom: 20 },
+  pickerLabel: { fontSize: 13, color: Colors.textTertiary, fontWeight: '600', marginBottom: 20 },
   pickerRow: { flexDirection: 'row', alignItems: 'center', gap: 20 },
   adjBtn: {
     width: 60,
     height: 60,
     borderRadius: 30,
-    backgroundColor: '#313131',
+    backgroundColor: Colors.bgTertiary,
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
-    borderColor: '#313131',
+    borderColor: Colors.bgTertiary,
   },
-  adjBtnText: { color: '#ADADAD', fontSize: 16, fontWeight: '700' },
+  adjBtnText: { color: Colors.textTertiary, fontSize: 16, fontWeight: '700' },
   numberBox: { alignItems: 'center', minWidth: 110 },
-  numberValue: { fontSize: 64, fontWeight: '800', color: '#FFFFFF', lineHeight: 70 },
-  numberUnit: { fontSize: 13, color: '#ADADAD' },
+  numberValue: { fontSize: 64, fontWeight: '800', color: Colors.textPrimary, lineHeight: 70 },
+  numberUnit: { fontSize: 13, color: Colors.textTertiary },
   fineTune: { flexDirection: 'row', gap: 8, marginTop: 16 },
   fineTuneBtn: {
     paddingHorizontal: 20,
     paddingVertical: 8,
     borderRadius: 20,
-    backgroundColor: '#313131',
+    backgroundColor: Colors.bgTertiary,
     borderWidth: 1,
-    borderColor: '#313131',
+    borderColor: Colors.bgTertiary,
   },
-  fineTuneText: { color: '#ADADAD', fontSize: 13, fontWeight: '600' },
+  fineTuneText: { color: Colors.textTertiary, fontSize: 13, fontWeight: '600' },
   presetsRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -220,13 +221,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 8,
     borderRadius: 20,
-    backgroundColor: '#313131',
+    backgroundColor: Colors.bgTertiary,
     borderWidth: 1,
-    borderColor: '#313131',
+    borderColor: Colors.bgTertiary,
   },
-  presetActive: { backgroundColor: '#0D3D22', borderColor: '#1FD55A' },
-  presetText: { color: '#ADADAD', fontSize: 14, fontWeight: '600' },
-  presetTextActive: { color: '#4ADE80' },
+  presetActive: { backgroundColor: Colors.accentDim, borderColor: Colors.accent },
+  presetText: { color: Colors.textTertiary, fontSize: 14, fontWeight: '600' },
+  presetTextActive: { color: Colors.accentLight },
   infoCard: {
     flexDirection: 'row',
     gap: 10,
@@ -234,23 +235,23 @@ const styles = StyleSheet.create({
     marginHorizontal: 16,
     marginTop: 12,
     padding: 14,
-    backgroundColor: '#222222',
+    backgroundColor: Colors.bgSecondary,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#313131',
+    borderColor: Colors.bgTertiary,
   },
-  infoText: { flex: 1, fontSize: 13, color: '#ADADAD', lineHeight: 19 },
+  infoText: { flex: 1, fontSize: 13, color: Colors.textTertiary, lineHeight: 19 },
   saveBtn: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
-    backgroundColor: '#1FD55A',
+    backgroundColor: Colors.accent,
     marginHorizontal: 16,
     marginTop: 16,
     padding: 16,
     borderRadius: 14,
   },
   saveBtnDisabled: { opacity: 0.35 },
-  saveBtnText: { color: '#FFFFFF', fontSize: 16, fontWeight: '700' },
+  saveBtnText: { color: Colors.textPrimary, fontSize: 16, fontWeight: '700' },
 });

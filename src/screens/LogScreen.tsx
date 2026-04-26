@@ -18,6 +18,7 @@ import { format } from 'date-fns';
 import { getLogs, upsertLog, deleteLog } from '../utils/storage';
 import { getLast7Days, displayDate, todayStr } from '../utils/dateUtils';
 import { TimeLog, RootTabParamList } from '../types';
+import { Colors } from '../theme/colors';
 
 const HOUR_PRESETS = [0.5, 1, 1.5, 2, 3, 5];
 
@@ -157,7 +158,7 @@ export default function LogScreen() {
 
             <View style={styles.hoursRow}>
               <TouchableOpacity style={styles.adjBtn} onPress={() => adjustHours(-0.5)}>
-                <Ionicons name="remove" size={26} color="#FFFFFF" />
+                <Ionicons name="remove" size={26} color={Colors.textPrimary} />
               </TouchableOpacity>
 
               <View style={styles.hoursCenter}>
@@ -166,7 +167,7 @@ export default function LogScreen() {
               </View>
 
               <TouchableOpacity style={styles.adjBtn} onPress={() => adjustHours(0.5)}>
-                <Ionicons name="add" size={26} color="#FFFFFF" />
+                <Ionicons name="add" size={26} color={Colors.textPrimary} />
               </TouchableOpacity>
             </View>
 
@@ -191,7 +192,7 @@ export default function LogScreen() {
             <TextInput
               style={styles.noteInput}
               placeholder="What did you work on?"
-              placeholderTextColor="#707070"
+              placeholderTextColor={Colors.textMuted}
               value={note}
               onChangeText={setNote}
               multiline
@@ -205,7 +206,7 @@ export default function LogScreen() {
             onPress={handleSave}
             disabled={saving}
           >
-            <Ionicons name="checkmark-circle" size={20} color="#FFFFFF" />
+            <Ionicons name="checkmark-circle" size={20} color={Colors.textPrimary} />
             <Text style={styles.saveBtnText}>
               {currentLog ? 'Update Log' : 'Save Log'}
             </Text>
@@ -213,7 +214,7 @@ export default function LogScreen() {
 
           {currentLog && (
             <TouchableOpacity style={styles.deleteBtn} onPress={handleDelete}>
-              <Ionicons name="trash-outline" size={15} color="#EF4444" />
+              <Ionicons name="trash-outline" size={15} color={Colors.danger} />
               <Text style={styles.deleteBtnText}>Delete this log</Text>
             </TouchableOpacity>
           )}
@@ -226,9 +227,9 @@ export default function LogScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#141414' },
+  container: { flex: 1, backgroundColor: Colors.bgPrimary },
   header: { paddingHorizontal: 20, paddingTop: 16, paddingBottom: 4 },
-  title: { fontSize: 28, fontWeight: '700', color: '#FFFFFF' },
+  title: { fontSize: 28, fontWeight: '700', color: Colors.textPrimary },
   dateRow: {
     flexDirection: 'row',
     paddingHorizontal: 12,
@@ -240,42 +241,42 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 10,
     borderRadius: 12,
-    backgroundColor: '#222222',
+    backgroundColor: Colors.bgSecondary,
     borderWidth: 1,
-    borderColor: '#313131',
+    borderColor: Colors.bgTertiary,
   },
-  dateChipActive: { backgroundColor: '#0D3D22', borderColor: '#1FD55A' },
-  dateChipToday: { borderColor: '#4ADE80' },
-  chipDay: { fontSize: 9, color: '#ADADAD', fontWeight: '700', letterSpacing: 0.3 },
-  chipDayActive: { color: '#4ADE80' },
-  chipDayToday: { color: '#4ADE80' },
-  chipNum: { fontSize: 17, fontWeight: '700', color: '#ADADAD', marginTop: 2 },
-  chipNumActive: { color: '#FFFFFF' },
+  dateChipActive: { backgroundColor: Colors.accentDim, borderColor: Colors.accent },
+  dateChipToday: { borderColor: Colors.accentLight },
+  chipDay: { fontSize: 9, color: Colors.textTertiary, fontWeight: '700', letterSpacing: 0.3 },
+  chipDayActive: { color: Colors.accentLight },
+  chipDayToday: { color: Colors.accentLight },
+  chipNum: { fontSize: 17, fontWeight: '700', color: Colors.textTertiary, marginTop: 2 },
+  chipNumActive: { color: Colors.textPrimary },
   dot: {
     width: 4,
     height: 4,
     borderRadius: 2,
-    backgroundColor: '#707070',
+    backgroundColor: Colors.textMuted,
     marginTop: 4,
   },
-  dotActive: { backgroundColor: '#1FD55A' },
+  dotActive: { backgroundColor: Colors.accent },
   card: {
-    backgroundColor: '#222222',
+    backgroundColor: Colors.bgSecondary,
     borderRadius: 20,
     marginHorizontal: 16,
     padding: 24,
     borderWidth: 1,
-    borderColor: '#313131',
+    borderColor: Colors.bgTertiary,
     alignItems: 'center',
   },
-  cardDateLabel: { fontSize: 14, color: '#ADADAD', marginBottom: 20 },
-  loggedBadge: { color: '#10B981', fontWeight: '600' },
+  cardDateLabel: { fontSize: 14, color: Colors.textTertiary, marginBottom: 20 },
+  loggedBadge: { color: Colors.success, fontWeight: '600' },
   hoursRow: { flexDirection: 'row', alignItems: 'center', gap: 24 },
   adjBtn: {
     width: 56,
     height: 56,
     borderRadius: 28,
-    backgroundColor: '#313131',
+    backgroundColor: Colors.bgTertiary,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -283,46 +284,46 @@ const styles = StyleSheet.create({
   hoursNum: {
     fontSize: 64,
     fontWeight: '800',
-    color: '#FFFFFF',
+    color: Colors.textPrimary,
     lineHeight: 70,
   },
-  hoursUnit: { fontSize: 14, color: '#ADADAD' },
+  hoursUnit: { fontSize: 14, color: Colors.textTertiary },
   presets: { flexDirection: 'row', gap: 8, marginTop: 20 },
   preset: {
     paddingHorizontal: 14,
     paddingVertical: 8,
     borderRadius: 20,
-    backgroundColor: '#313131',
+    backgroundColor: Colors.bgTertiary,
     borderWidth: 1,
-    borderColor: '#313131',
+    borderColor: Colors.bgTertiary,
   },
-  presetActive: { backgroundColor: '#0D3D22', borderColor: '#1FD55A' },
-  presetText: { color: '#ADADAD', fontSize: 13, fontWeight: '600' },
-  presetTextActive: { color: '#4ADE80' },
+  presetActive: { backgroundColor: Colors.accentDim, borderColor: Colors.accent },
+  presetText: { color: Colors.textTertiary, fontSize: 13, fontWeight: '600' },
+  presetTextActive: { color: Colors.accentLight },
   noteCard: {
-    backgroundColor: '#222222',
+    backgroundColor: Colors.bgSecondary,
     borderRadius: 16,
     marginHorizontal: 16,
     marginTop: 12,
     padding: 16,
     borderWidth: 1,
-    borderColor: '#313131',
+    borderColor: Colors.bgTertiary,
   },
-  noteLabel: { fontSize: 12, color: '#ADADAD', marginBottom: 8, fontWeight: '600' },
-  noteInput: { color: '#FFFFFF', fontSize: 15, minHeight: 64 },
+  noteLabel: { fontSize: 12, color: Colors.textTertiary, marginBottom: 8, fontWeight: '600' },
+  noteInput: { color: Colors.textPrimary, fontSize: 15, minHeight: 64 },
   saveBtn: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
-    backgroundColor: '#1FD55A',
+    backgroundColor: Colors.accent,
     marginHorizontal: 16,
     marginTop: 14,
     padding: 16,
     borderRadius: 14,
   },
   saveBtnDisabled: { opacity: 0.5 },
-  saveBtnText: { color: '#FFFFFF', fontSize: 16, fontWeight: '700' },
+  saveBtnText: { color: Colors.textPrimary, fontSize: 16, fontWeight: '700' },
   deleteBtn: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -331,5 +332,5 @@ const styles = StyleSheet.create({
     marginTop: 10,
     padding: 12,
   },
-  deleteBtnText: { color: '#EF4444', fontSize: 14 },
+  deleteBtnText: { color: Colors.danger, fontSize: 14 },
 });

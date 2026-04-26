@@ -1,6 +1,8 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 
+import { Colors } from '../theme/colors';
+
 interface Props {
   label: string;
   value: string;
@@ -8,7 +10,7 @@ interface Props {
   color?: string;
 }
 
-export default function StatCard({ label, value, subtitle, color = '#1FD55A' }: Props) {
+export default function StatCard({ label, value, subtitle, color = Colors.accent }: Props) {
   return (
     <View style={styles.card}>
       <Text style={[styles.value, { color }]}>{value}</Text>
@@ -21,12 +23,12 @@ export default function StatCard({ label, value, subtitle, color = '#1FD55A' }: 
 const styles = StyleSheet.create({
   card: {
     flex: 1,
-    backgroundColor: '#222222',
+    backgroundColor: Colors.bgSecondary,
     borderRadius: 14,
     padding: 16,
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#313131',
+    borderColor: Colors.bgTertiary,
   },
   value: {
     fontSize: 22,
@@ -34,7 +36,7 @@ const styles = StyleSheet.create({
   },
   label: {
     fontSize: 11,
-    color: '#ADADAD',
+    color: Colors.textTertiary,
     marginTop: 4,
     textAlign: 'center',
     textTransform: 'uppercase',
@@ -42,7 +44,7 @@ const styles = StyleSheet.create({
   },
   subtitle: {
     fontSize: 11,
-    color: '#707070',
+    color: Colors.textMuted,
     marginTop: 2,
   },
 });

@@ -17,6 +17,7 @@ import WeeklyProgressRing from '../components/WeeklyProgressRing';
 import { getGoal, getLogs } from '../utils/storage';
 import { getWeekDates, displayDate, todayStr } from '../utils/dateUtils';
 import { WeeklyGoal, TimeLog, RootTabParamList } from '../types';
+import { Colors } from '../theme/colors';
 
 type NavProp = BottomTabNavigationProp<RootTabParamList>;
 
@@ -69,7 +70,7 @@ export default function HomeScreen() {
           <RefreshControl
             refreshing={refreshing}
             onRefresh={onRefresh}
-            tintColor="#1FD55A"
+            tintColor={Colors.accent}
           />
         }
       >
@@ -109,7 +110,7 @@ export default function HomeScreen() {
 
               {weekHours >= goalHours && (
                 <View style={styles.goalBanner}>
-                  <Ionicons name="trophy" size={16} color="#10B981" />
+                  <Ionicons name="trophy" size={16} color={Colors.success} />
                   <Text style={styles.goalBannerText}>Weekly goal reached!</Text>
                 </View>
               )}
@@ -119,9 +120,9 @@ export default function HomeScreen() {
               style={styles.setGoalRow}
               onPress={() => navigation.navigate('Goal')}
             >
-              <Ionicons name="flag-outline" size={22} color="#1FD55A" />
+              <Ionicons name="flag-outline" size={22} color={Colors.accent} />
               <Text style={styles.setGoalText}>Set your weekly goal</Text>
-              <Ionicons name="chevron-forward" size={16} color="#1FD55A" />
+              <Ionicons name="chevron-forward" size={16} color={Colors.accent} />
             </TouchableOpacity>
           )}
         </View>
@@ -161,7 +162,7 @@ export default function HomeScreen() {
             style={styles.quickLogBtn}
             onPress={() => navigation.navigate('Log', { date: today })}
           >
-            <Ionicons name="add-circle" size={20} color="#FFFFFF" />
+            <Ionicons name="add-circle" size={20} color={Colors.textPrimary} />
             <Text style={styles.quickLogText}>Log Today's Hours</Text>
           </TouchableOpacity>
         )}
@@ -173,27 +174,27 @@ export default function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#141414' },
+  container: { flex: 1, backgroundColor: Colors.bgPrimary },
   header: {
     paddingHorizontal: 20,
     paddingTop: 16,
     paddingBottom: 4,
   },
-  greeting: { fontSize: 26, fontWeight: '700', color: '#FFFFFF' },
-  date: { fontSize: 14, color: '#ADADAD', marginTop: 2 },
+  greeting: { fontSize: 26, fontWeight: '700', color: Colors.textPrimary },
+  date: { fontSize: 14, color: Colors.textTertiary, marginTop: 2 },
   card: {
-    backgroundColor: '#222222',
+    backgroundColor: Colors.bgSecondary,
     borderRadius: 20,
     marginHorizontal: 16,
     marginTop: 16,
     padding: 20,
     borderWidth: 1,
-    borderColor: '#313131',
+    borderColor: Colors.bgTertiary,
   },
   cardLabel: {
     fontSize: 11,
     fontWeight: '700',
-    color: '#707070',
+    color: Colors.textMuted,
     letterSpacing: 1,
     marginBottom: 16,
   },
@@ -204,8 +205,8 @@ const styles = StyleSheet.create({
   },
   ringStats: { flex: 1, gap: 14 },
   ringStat: {},
-  ringStatValue: { fontSize: 22, fontWeight: '800', color: '#FFFFFF' },
-  ringStatLabel: { fontSize: 12, color: '#ADADAD', marginTop: 1 },
+  ringStatValue: { fontSize: 22, fontWeight: '800', color: Colors.textPrimary },
+  ringStatLabel: { fontSize: 12, color: Colors.textTertiary, marginTop: 1 },
   goalBanner: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -213,57 +214,57 @@ const styles = StyleSheet.create({
     marginTop: 16,
     paddingTop: 14,
     borderTopWidth: 1,
-    borderTopColor: '#313131',
+    borderTopColor: Colors.bgTertiary,
   },
-  goalBannerText: { color: '#10B981', fontWeight: '600', fontSize: 14 },
+  goalBannerText: { color: Colors.success, fontWeight: '600', fontSize: 14 },
   setGoalRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
     paddingVertical: 4,
   },
-  setGoalText: { flex: 1, color: '#4ADE80', fontSize: 15, fontWeight: '500' },
+  setGoalText: { flex: 1, color: Colors.accentLight, fontSize: 15, fontWeight: '500' },
   section: { marginTop: 24, paddingHorizontal: 16 },
   sectionTitle: {
     fontSize: 18,
     fontWeight: '700',
-    color: '#FFFFFF',
+    color: Colors.textPrimary,
     marginBottom: 10,
   },
   dayRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: '#222222',
+    backgroundColor: Colors.bgSecondary,
     borderRadius: 12,
     padding: 14,
     marginBottom: 8,
     borderWidth: 1,
-    borderColor: '#313131',
+    borderColor: Colors.bgTertiary,
   },
-  dayRowToday: { borderColor: '#1FD55A' },
+  dayRowToday: { borderColor: Colors.accent },
   dayLeft: { flex: 1 },
-  dayName: { fontSize: 15, fontWeight: '500', color: '#F1F1F1' },
-  dayNameToday: { color: '#4ADE80', fontWeight: '600' },
-  dayNote: { fontSize: 12, color: '#707070', marginTop: 2 },
+  dayName: { fontSize: 15, fontWeight: '500', color: Colors.textSecondary },
+  dayNameToday: { color: Colors.accentLight, fontWeight: '600' },
+  dayNote: { fontSize: 12, color: Colors.textMuted, marginTop: 2 },
   hoursChip: {
-    backgroundColor: '#0D3D22',
+    backgroundColor: Colors.accentDim,
     paddingHorizontal: 12,
     paddingVertical: 5,
     borderRadius: 20,
   },
-  hoursChipText: { color: '#4ADE80', fontWeight: '700', fontSize: 13 },
-  noLogDash: { color: '#707070', fontSize: 18, fontWeight: '300' },
+  hoursChipText: { color: Colors.accentLight, fontWeight: '700', fontSize: 13 },
+  noLogDash: { color: Colors.textMuted, fontSize: 18, fontWeight: '300' },
   quickLogBtn: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
-    backgroundColor: '#1FD55A',
+    backgroundColor: Colors.accent,
     marginHorizontal: 16,
     marginTop: 16,
     padding: 16,
     borderRadius: 14,
   },
-  quickLogText: { color: '#FFFFFF', fontSize: 16, fontWeight: '700' },
+  quickLogText: { color: Colors.textPrimary, fontSize: 16, fontWeight: '700' },
 });

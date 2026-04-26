@@ -21,21 +21,22 @@ import {
 } from '../utils/dateUtils';
 import { TimeLog } from '../types';
 import StatCard from '../components/StatCard';
+import { Colors } from '../theme/colors';
 
 const SCREEN_W = Dimensions.get('window').width;
 type ViewMode = 'monthly' | 'yearly';
 
 const CHART_CONFIG = {
-  backgroundColor: '#222222',
-  backgroundGradientFrom: '#222222',
-  backgroundGradientTo: '#222222',
+  backgroundColor: Colors.bgSecondary,
+  backgroundGradientFrom: Colors.bgSecondary,
+  backgroundGradientTo: Colors.bgSecondary,
   decimalPlaces: 0,
-  color: (opacity = 1) => `rgba(31, 213, 90, ${opacity})`,
-  labelColor: (opacity = 1) => `rgba(173, 173, 173, ${opacity})`,
+  color: (opacity = 1) => Colors.accentRgba(opacity),
+  labelColor: (opacity = 1) => Colors.textTertiaryRgba(opacity),
   barPercentage: 0.55,
   propsForBackgroundLines: {
     strokeDasharray: '',
-    stroke: '#313131',
+    stroke: Colors.bgTertiary,
     strokeWidth: 1,
   },
 };
@@ -115,11 +116,11 @@ export default function StatsScreen() {
         {/* Period Navigator */}
         <View style={styles.periodNav}>
           <TouchableOpacity style={styles.navBtn} onPress={() => navigate(-1)}>
-            <Ionicons name="chevron-back" size={18} color="#94A3B8" />
+            <Ionicons name="chevron-back" size={18} color={Colors.navIcon} />
           </TouchableOpacity>
           <Text style={styles.periodLabel}>{periodLabel}</Text>
           <TouchableOpacity style={styles.navBtn} onPress={() => navigate(1)}>
-            <Ionicons name="chevron-forward" size={18} color="#94A3B8" />
+            <Ionicons name="chevron-forward" size={18} color={Colors.navIcon} />
           </TouchableOpacity>
         </View>
 
@@ -139,7 +140,7 @@ export default function StatsScreen() {
             />
           ) : (
             <View style={styles.emptyChart}>
-              <Ionicons name="bar-chart-outline" size={44} color="#313131" />
+              <Ionicons name="bar-chart-outline" size={44} color={Colors.bgTertiary} />
               <Text style={styles.emptyText}>No data for this period</Text>
             </View>
           )}
@@ -147,17 +148,17 @@ export default function StatsScreen() {
 
         {/* Summary */}
         <View style={styles.statsRow}>
-          <StatCard label="Total" value={`${totalHours}h`} color="#1FD55A" />
+          <StatCard label="Total" value={`${totalHours}h`} color={Colors.accent} />
           <StatCard
             label={viewMode === 'monthly' ? 'Avg/Week' : 'Avg/Month'}
             value={`${avgHours}h`}
-            color="#10B981"
+            color={Colors.success}
           />
           <StatCard
             label="Best"
             value={maxHours > 0 ? `${maxHours}h` : '—'}
             subtitle={maxHours > 0 ? labels[bestIdx] : undefined}
-            color="#F59E0B"
+            color={Colors.warning}
           />
         </View>
 
@@ -168,23 +169,23 @@ export default function StatsScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#141414' },
+  container: { flex: 1, backgroundColor: Colors.bgPrimary },
   header: { paddingHorizontal: 20, paddingTop: 16, paddingBottom: 4 },
-  title: { fontSize: 28, fontWeight: '700', color: '#FFFFFF' },
+  title: { fontSize: 28, fontWeight: '700', color: Colors.textPrimary },
   toggle: {
     flexDirection: 'row',
     marginHorizontal: 16,
     marginTop: 16,
-    backgroundColor: '#222222',
+    backgroundColor: Colors.bgSecondary,
     borderRadius: 12,
     padding: 4,
     borderWidth: 1,
-    borderColor: '#313131',
+    borderColor: Colors.bgTertiary,
   },
   toggleBtn: { flex: 1, paddingVertical: 10, alignItems: 'center', borderRadius: 8 },
-  toggleBtnActive: { backgroundColor: '#1FD55A' },
-  toggleText: { color: '#ADADAD', fontWeight: '600', fontSize: 14 },
-  toggleTextActive: { color: '#FFFFFF' },
+  toggleBtnActive: { backgroundColor: Colors.accent },
+  toggleText: { color: Colors.textTertiary, fontWeight: '600', fontSize: 14 },
+  toggleTextActive: { color: Colors.textPrimary },
   periodNav: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -197,25 +198,25 @@ const styles = StyleSheet.create({
     height: 40,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#222222',
+    backgroundColor: Colors.bgSecondary,
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: '#313131',
+    borderColor: Colors.bgTertiary,
   },
-  periodLabel: { fontSize: 16, fontWeight: '600', color: '#FFFFFF' },
+  periodLabel: { fontSize: 16, fontWeight: '600', color: Colors.textPrimary },
   chartCard: {
-    backgroundColor: '#222222',
+    backgroundColor: Colors.bgSecondary,
     borderRadius: 20,
     marginHorizontal: 16,
     marginTop: 12,
     padding: 16,
     borderWidth: 1,
-    borderColor: '#313131',
+    borderColor: Colors.bgTertiary,
     overflow: 'hidden',
   },
   chart: { borderRadius: 12, marginLeft: -10 },
   emptyChart: { height: 200, alignItems: 'center', justifyContent: 'center', gap: 12 },
-  emptyText: { color: '#707070', fontSize: 14 },
+  emptyText: { color: Colors.textMuted, fontSize: 14 },
   statsRow: {
     flexDirection: 'row',
     marginHorizontal: 16,

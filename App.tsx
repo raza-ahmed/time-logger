@@ -10,6 +10,7 @@ import LogScreen from './src/screens/LogScreen';
 import StatsScreen from './src/screens/StatsScreen';
 import GoalScreen from './src/screens/GoalScreen';
 import { RootTabParamList } from './src/types';
+import { Colors } from './src/theme/colors';
 
 const Tab = createBottomTabNavigator<RootTabParamList>();
 
@@ -34,15 +35,15 @@ export default function App() {
           screenOptions={({ route }) => ({
             headerShown: false,
             tabBarStyle: {
-              backgroundColor: '#141414',
-              borderTopColor: '#313131',
+              backgroundColor: Colors.bgPrimary,
+              borderTopColor: Colors.bgTertiary,
               borderTopWidth: 1,
               paddingBottom: 8,
               paddingTop: 6,
               height: 64,
             },
-            tabBarActiveTintColor: '#1FD55A',
-            tabBarInactiveTintColor: '#4B5563',
+            tabBarActiveTintColor: Colors.accent,
+            tabBarInactiveTintColor: Colors.textMuted,
             tabBarLabelStyle: { fontSize: 11, fontWeight: '600' },
             tabBarIcon: ({ focused, color, size }) => {
               const icons = TAB_ICONS[route.name];

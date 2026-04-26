@@ -2,6 +2,8 @@ import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 
+import { Colors } from '../theme/colors';
+
 interface Props {
   current: number;
   goal: number;
@@ -15,7 +17,7 @@ export default function WeeklyProgressRing({ current, goal, size = 160 }: Props)
   const progress = goal > 0 ? Math.min(current / goal, 1) : 0;
   const strokeDashoffset = circumference * (1 - progress);
   const percentage = Math.round(progress * 100);
-  const trackColor = progress >= 1 ? '#10B981' : '#1FD55A';
+  const trackColor = progress >= 1 ? Colors.success : Colors.accent;
 
   return (
     <View style={{ width: size, height: size }}>
@@ -24,7 +26,7 @@ export default function WeeklyProgressRing({ current, goal, size = 160 }: Props)
           cx={size / 2}
           cy={size / 2}
           r={radius}
-          stroke="#313131"
+          stroke={Colors.bgTertiary}
           strokeWidth={strokeWidth}
           fill="none"
         />
@@ -65,18 +67,18 @@ const styles = StyleSheet.create({
   percentage: {
     fontSize: 30,
     fontWeight: '800',
-    color: '#FFFFFF',
+    color: Colors.textPrimary,
   },
   percentageDone: {
-    color: '#10B981',
+    color: Colors.success,
   },
   hours: {
     fontSize: 13,
-    color: '#ADADAD',
+    color: Colors.textTertiary,
     marginTop: 2,
   },
   label: {
     fontSize: 11,
-    color: '#707070',
+    color: Colors.textMuted,
   },
 });
